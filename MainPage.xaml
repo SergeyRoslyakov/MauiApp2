@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="MauiApp2.MainPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Профиль пользователя">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="20">
+            <Label Text="Профиль пользователя" 
+                   FontSize="24" 
+                   FontAttributes="Bold" 
+                   HorizontalOptions="Center" 
+                   TextColor="#2C3E50"/>
+
+            <Frame BackgroundColor="#F8F9FA" 
+                   BorderColor="#DEE2E6" 
+                   CornerRadius="10" 
+                   Padding="15">
+
+                <VerticalStackLayout Spacing="15">
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Имя" 
+                               FontSize="14" 
+                               TextColor="#495057" 
+                               FontAttributes="Bold"/>
+                        <Entry x:Name="NameEntry" 
+                               Placeholder="Введите ваше имя" 
+                               BackgroundColor="White" 
+                               HeightRequest="45"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Электронная почта" 
+                               FontSize="14" 
+                               TextColor="#495057" 
+                               FontAttributes="Bold"/>
+                        <Entry x:Name="EmailEntry" 
+                               Placeholder="email@example.com" 
+                               Keyboard="Email" 
+                               BackgroundColor="White" 
+                               HeightRequest="45"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Номер телефона" 
+                               FontSize="14" 
+                               TextColor="#495057" 
+                               FontAttributes="Bold"/>
+                        <Entry x:Name="PhoneEntry" 
+                               Placeholder="+7 XXX XXX XX XX" 
+                               Keyboard="Telephone" 
+                               BackgroundColor="White" 
+                               HeightRequest="45"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Дата рождения" 
+                               FontSize="14" 
+                               TextColor="#495057" 
+                               FontAttributes="Bold"/>
+                        <DatePicker x:Name="BirthDatePicker" 
+                                    BackgroundColor="White" 
+                                    HeightRequest="45"/>
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+
+                <Button x:Name="ClearButton" 
+                        Text="Очистить форму" 
+                        BackgroundColor="#E74C3C" 
+                        TextColor="White" 
+                        CornerRadius="10" 
+                        HeightRequest="50"
+                        Clicked="OnClearClicked"/>
+                <Button Grid.Column="1" 
+                        Text="Сохранить профиль" 
+                        BackgroundColor="#27AE60" 
+                        TextColor="White" 
+                        CornerRadius="10" 
+                        HeightRequest="50"
+                        Clicked="OnSaveClicked"/>
+
+            </Grid>
+            <Frame x:Name="DataFrame" 
+                   BackgroundColor="#E8F5E8" 
+                   BorderColor="#27AE60" 
+                   CornerRadius="10" 
+                   Padding="15" 
+                   IsVisible="False">
+
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Сохраненные данные профиля:" 
+                           FontAttributes="Bold" 
+                           TextColor="#27AE60"/>
+                    <Label x:Name="ProfileDataLabel" 
+                           FontSize="12"/>
+                </VerticalStackLayout>
+
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
